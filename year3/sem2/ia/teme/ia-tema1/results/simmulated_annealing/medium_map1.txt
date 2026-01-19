@@ -1,0 +1,22 @@
+
+_ _ _ _ X _ _ 
+_ _ / _ X _ _ 
+_ _ / B _ _ _ 
+_ _ B _ _ _ _ 
+P _ _ _ _ _ _ 
+
+True 
+Path len: 497 
+iterations: 1063 
+States explored: 2436 
+Pull moves: 0
+
+_ _ _ _ B _ _ 
+_ _ / _ B _ _ 
+_ _ / _ P _ _ 
+_ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ 
+
+real    0m1.677s
+user    0m2.634s
+sys     0m0.128s
