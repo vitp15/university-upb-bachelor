@@ -1,0 +1,7 @@
+__pycache__
+sim/__pycache__
+*.so
+*.o
+hosts_output
+switch_*_err
+switch_*_out
