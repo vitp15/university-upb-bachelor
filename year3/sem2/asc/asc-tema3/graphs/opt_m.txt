@@ -1,0 +1,5 @@
+Run=./tema3_opt_m: N=200: Time=0.022538
+Run=./tema3_opt_m: N=300: Time=0.076278
+Run=./tema3_opt_m: N=600: Time=0.610414
+Run=./tema3_opt_m: N=1000: Time=3.143624
+Run=./tema3_opt_m: N=1500: Time=11.000423

@@ -1,0 +1,30 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grep the Truth - Register</title>
+    <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="{% static 'styles/register-style.css' %}?{% now 'U' %}">
+</head>
+<body>
+    <div class="register-wrapper">
+        <img src="{% static 'images/register/text.svg' %}" alt="Register Title" class="register-title-svg">
+        <img src="{% static 'images/register/detective.svg' %}" alt="Detective" class="detective-image">
+        <img src="{% static 'images/register/donkey.png' %}" alt="Donkey" class="donkey-image">
+        <img src="{% static 'images/register/card1.png' %}" alt="Card" class="card-top-left">
+        <img src="{% static 'images/register/card2.png' %}" alt="Card" class="card-top-right">
+        <img src="{% static 'images/register/card3.png' %}" alt="Card" class="card-bottom-right">
+        <img src="{% static 'images/register/card4.png' %}" alt="Card" class="card-bottom-left">
+        <div class="register-container">
+            <h2>Register</h2>
+            <form method="POST" action="{% url 'register' %}">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit">Register</button>
+            </form>
+        </div>
+    </div>    
+</body>
+</html>

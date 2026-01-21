@@ -1,0 +1,89 @@
+Nume: Plămădeală Vadim  
+Grupă: 333CB
+
+# Tema 3
+
+În cadrul acestei teme am implementat algoritmi de inmultire a matricelor, folosind diferite metode de optimizare.
+Problema implemetata este reprezentata de urmatoarea formulă:  
+```
+C = B * At  
+D = Ct * A  
+i = 0  
+while (i < N) {  
+    y = Ct * x  
+    x = C * y  
+    i += 1  
+}  
+y = D * x
+```
+```
+y = Cᵀ * x;
+x = C * y;
+reprezintă practic metoda puterii („power iteration”) aplicată matricei C, iar alegerea a N iterații asigură propagarea influenței fiecărei dimensiuni din spațiul ℝᴺ în vectorul rezultat și o convergență rezonabilă spre vectorul propriu asociat celei mai mari valori proprii (în modul) a lui C
+
+Metoda puterii este un algoritm iterativ ce începe cu un vector inițial (aici x) și în fiecare pas îl multiplica de două ori cu matricea C și cu transpusul ei, analog normalizării din varianta clasică, astfel încât componenta asociată valorii proprii dominante să devină din ce în ce mai pronunțată
+```
+
+Am implementat aceasta problemă folosind 3 metode:
+ - Blas: Utilizand functiile din biblioteca BLAS
+ - Neopt: Fara optimizari (formula de la ALGAED direct)
+ - Opt_m: Varianta optimizata a metodei Neopt
+
+### Blas
+> Aceasta metoda utilizeaza functiile din biblioteca BLAS pentru a efectua inmultirea matricelor.  
+> Nu e prea mult de spus aici, dupa cum ne si asteptam functiile din BLAS functioneaza si sunt si foarte rapide.
+
+### Neopt
+> Aceasta metoda utilizeaza formulele de la ALGAED direct, fara optimizari:
+> $$ C_{ij} = \sum_{k=0}^{N-1} A_{ik} B_{kj} $$
+> $$ y_{i} = \sum_{j=0}^{N-1} A_{ij} x_{j} $$
+
+### Opt_m
+> Aici e la fel ca neopt doar ca am facut urmatoarele optimizari:
+> - Am folosit registre pentru a stoca valorile intermediare
+> - **i ^ N** in loc de **i < N** in interiorul buclelor (operatiile pe biti ar trebui sa fie mai rapide)
+> - Ordinea buclelor pentru a avea doar accesar secventiale sau constante (fara nesecventiale) in urmatorul mod:
+> 	- C = B * A_t (`i-j-k`)
+> 	- D = C_t * A (`i-k-j`)
+> 	- y = C_t * x (`j-i`)
+> 	- x = C * y (`i-j`)
+> 	- y = D * x (`i-j`)
+> - Accesul la toate datele doar prin pointeri
+
+## Comparatie intre algoritmi:
+- ### Pe baza fisierelor cu date cache
+	Cu ajutorul optiunii `--tool=cachegrind --branch-sim=yes --cache-sim=yes` de la `valgrind` obtinem urmatoarele informatii:
+	- **I refs**: numărul de instrucțiuni executate/încărcate în cache  
+	- **D refs**: accesuri la date (read + write)  
+	- **D1 misses & D1 miss rate**: ratele de “cache miss” în nivelul 1 de date  
+	- **LL misses & LL miss rate**: statisticile pentru cache-ul de ultim nivel  
+	- **Branches și Mispredicts**: numărul total de salturi și ratele de predicție greșită
+
+	| Metrică              | neopt                  | opt\_m                 | blas                     |
+	| -------------------- | ---------------------- | ---------------------- | ------------------------ |
+	| **Run Time (s)**     | \~30.16                | \~12.75                | \~3.93                   |
+	| **I refs**           | 10,290,814,244         | 2,868,273,629          | 606,420,351              |
+	| **D refs**           | 5,146,829,292          | 1,048,588,393          | 180,818,370              |
+	| **D1 miss rate (%)** | 4.1% (4.3 rd + 0.0 wr) | 3.1% (3.5 rd + 0.1 wr) | 10.1% (10.6 rd + 1.8 wr) |
+	| **LL refs**          | 212,190,845            | 32,328,101             | 18,178,329               |
+	| **LL miss rate (%)** | 0.0                    | 0.0                    | 0.0                      |
+	| **Branches**         | 261,316,847            | 262,598,915            | 22,726,710               |
+	| **Mispredict rate**  | 0.3                    | 0.3                    | 0.9                      |
+  
+	Explicatii optimizari in opt_m asupra performantelor obtinute:
+	- Reducerea D1 miss rate în opt_m (3.1% față de 4.1% la neopt) indică acces mai liniar la matrice, datorită reordonării buclelor și pointer arithmetic
+	- Branch mispredict rate rămâne constantă (~0.3%), semn că optimizările nu au introdus ramificații suplimentare complexe
+	- I refs și D refs mai mici în opt_m arată o complexitate redusă prin eliminarea de operații inutile și unrolling parțial al buclelor, deci mai puține instrucțiuni executate și accesuri la memorie
+	- Timpul de rulare (Run Time) scade semnificativ în opt_m comparativ cu neopt (12.75 s vs. 30.16 s), evidențiind impactul reducerii miss-urilor și al accesului secvențial efcient la memorie
+- ### Analiza pe baza de grafice:
+
+	<img src="./graphs/comparison.png" alt="drawing" width="1000"/>
+
+	Grafice mai detalite (pentru N-urile mai mici):
+
+	| ![Detailed](./graphs/comparison_detailed.png)      | ![More Detailed](./graphs/comparison_more_detailed.png)    |
+	|:--------------------------------------------------:|:----------------------------------------------------------:|
+
+	Dupa cum era si de asteptat, BLAS este cel mai rapid, urmat de opt_m si neopt.
+	Putem vedea totusi si ca opt_m este semnificativ mai rapid decat neopt mai ales pentru N-uri mari se creeaza doferenta.
+	Deci optimiarile noastre au sens:)

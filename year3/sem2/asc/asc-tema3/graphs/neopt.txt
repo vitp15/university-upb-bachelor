@@ -1,0 +1,5 @@
+Run=./tema3_neopt: N=200: Time=0.103457
+Run=./tema3_neopt: N=300: Time=0.347110
+Run=./tema3_neopt: N=600: Time=2.990135
+Run=./tema3_neopt: N=1000: Time=17.860245
+Run=./tema3_neopt: N=1500: Time=86.713470

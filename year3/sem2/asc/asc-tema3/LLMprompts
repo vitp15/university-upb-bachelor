@@ -1,0 +1,140 @@
+### Am folosti ChatGpt pentru varianta blas, am incercat pentru neopt si imi gresea indexarea pointerelor dupa care m-am enervat si facut de mana)
+### Acelasi lucru si legat de opt_m, i-am dat codul meu neoptimizat l-am rugat sa optimizeze cand am vazut ce face am deschis laboratorul 9 si am facut iar singur de mana ce mi-a parut relevant din acel laborator (o sa pun oricum si prompturile cu incercari esuate)
+
+```
+double* my_solver(int N, double *A, double *B, double *x) {
+	return NULL;
+}
+
+C = B * At
+D = Ct * A
+i = 0
+while (i < N) {
+    y = Ct * x
+    x = C * y
+    i += 1
+}
+y = D * x
+
+blas - o variantă care folosește una sau mai multe funcții din BLAS Atlas pentru realizarea operațiilor de înmulțire și adunare.
+
+Rezolva asta cu blas
+```
+- Aici l-am rugat sa-mi fac problema cu blas a facuto bine din prima (stie sa foloseasca biblioteci...) doar am mai reformatat codul cum mi-a placut mie
+
+```
+https://www.netlib.org/lapack/explore-html/de/d6a/group__blas__top.html
+
+how to install this on wsl?
+```
+- aici e o incercare nereusita, am gasit dupa pe acelasi link partea de `Installation` si amf acuto singur
+
+```
+Implementeaza aceiasi problema folosind formule de algebra lineara direct fara a face optimizari
+```
+- Nu imi dadea bine outputul dupa ceva debugging am vazut ca a gresit indexarea (dupa am vazut ca a facut asta in 3 locuri...)
+Am corectat de mana unde a gresit el si am avut si varianta neoptimizata
+
+```
+<Codul meu neoptimizat>
+Fa optimizari pentru a-l face mai rapid
+foloseste tehnici de aici: https://ocw.cs.pub.ro/courses/asc/laboratoare/09
+```
+- nu era ce aveam nevoie si am incercat sa fac un exemplu singur de mana credeam ca o sa-l ajute
+
+```
+double* my_solver(int N, double *A, double *B, double *x) {
+    // calloc beacuse we need to initialize the memory to 0
+	double *C = calloc(N * N, sizeof(double));
+	double *D = calloc(N * N, sizeof(double));
+	double *y = calloc(N, sizeof(double));
+    if (!C || !D || !y) { 
+        return NULL;
+    }
+
+	// C = B * A_t (A_t is the transpose of A)
+	for (register int i = 0; i ^ N; i++) {
+		double *orig_pB = B + i * N;
+		for (register int j = 0; j ^ N; j++) {
+			double *pA = A + j * N;
+			double *pB = orig_pB;
+			register double sum = 0;
+			for (register int k = 0; k ^ N; k++) {
+				sum += *pB * *pA;
+				pA++;
+				pB++;
+			}
+			C[i * N + j] = sum;
+		}
+	}
+
+	// D = C_t * A
+	for (register int i = 0; i ^ N; i++) {
+		for (register int k = 0; k ^ N; k++) {
+			for (register int j = 0; j ^ N; j++) {
+				D[i * N + j] += C[k * N + i] * A[k * N + j];
+			}
+		}
+	}
+
+	register int iter = 0;
+	while (iter ^ N) {
+		iter++;
+		// y = C_t * x
+		memset(y, 0, N * sizeof(double));
+		for (register int j = 0; j ^ N; j++) {
+			for (register int i = 0; i ^ N; i++) {			
+				y[i] += C[j * N + i] * x[j];
+			}
+		}
+		// x = C * y
+		for (register int i = 0; i ^ N; i++) {
+			register double sum = 0;
+			for (register int j = 0; j ^ N; j++) {
+				sum += C[i * N + j] * y[j];
+			}
+			x[i] = sum;
+		}
+	}
+
+	// y = D * x
+	for (register int i = 0; i ^ N; i++) {
+		register double sum = 0;
+		for (register int j = 0; j ^ N; j++) {
+			sum += D[i * N + j] * x[j];
+		}
+		y[i] = sum;
+	}
+
+	free(C);
+    free(D);
+    return y;
+}
+
+Fa optimizari asemanatoare pentru restul operatiilor cum am facut eu pentru prima, ai grija ca si rezultatul obtinut sa fie ok
+```
+- Tot degeaba nu a facut bine, deci tot de mana)
+
+
+`Alte prompturi ce m-au ajutat dupa ce am facut codul, cu valgrind si graf`:
+```
+9p dacă cele 3 implementări nu prezintă probleme de acces la memorie
+Pentru a rezolva acest subpunct va trebui să folosiți valgrind cu opțiunile –tool=memcheck –leak-check=full
+Veți include 3 fișiere, neopt.memory, blas.memory si opt_m.memory, cu output-urile rulării valgrind pentru fiecare din cele 3 variante având ca input fișierul input_valgrind
+
+Cum fac asta?
+```
+- aici a explicat bine
+
+```
+<Rezultatele din fiiserele.cache copy+paste>
+Explica-mi toate detaliile ce la am aici si diferenta intre ele
+```
+- aici iarasi a facut ce i-am cerut
+
+```
+\[media pointer="file-service://file-CeuFcgEQ5dLQ4QiAq6AbSS"]
+Fami un program python care sa imi faca un graph in care sa se vada diferentele intre aceste rezultate (blas neopt si opt_m), 
+Vreau ca jos sa fie N, pe axa Y timpul
+```
+- aici iar a facut bine ce i-am cerut

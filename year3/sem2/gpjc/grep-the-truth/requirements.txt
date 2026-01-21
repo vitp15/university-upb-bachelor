@@ -1,0 +1,9 @@
+django
+whitenoise
+psycopg2-binary
+dj-database-url
+python-dotenv
+channels
+channels-redis
+redis
+uvicorn[standard]

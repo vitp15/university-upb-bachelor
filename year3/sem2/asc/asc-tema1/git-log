@@ -1,0 +1,59 @@
+commit 246d4136a22fb5e70ce0085482f0c63b6f17ed31
+Author: VITP <vadim2003plamadeala@gmail.com>
+Date:   Thu Mar 27 23:18:03 2025 +0200
+
+    README added
+
+commit 43c00136239b342fcb8881dcc7f653ab0ffadd63
+Author: VITP <vadim2003plamadeala@gmail.com>
+Date:   Thu Mar 27 22:15:52 2025 +0200
+
+    comments and linter
+
+commit d57b1edce671df28ce40feae9075241fe6326658
+Author: VITP <vadim2003plamadeala@gmail.com>
+Date:   Thu Mar 27 20:49:11 2025 +0200
+
+    logging implemented
+
+commit bcce793d42668542b9a662ddc514f3d1f2aa5060
+Author: VITP <vadim2003plamadeala@gmail.com>
+Date:   Thu Mar 27 19:57:10 2025 +0200
+
+    unittests added for each case
+
+commit 60f3f53aedffa5a29f48a0982f87397fd79a3889
+Author: VITP <vadim2003plamadeala@gmail.com>
+Date:   Thu Mar 27 19:15:24 2025 +0200
+
+    barrier added to start threadpool first and also functions reformated to be more universal
+
+commit 9d7fd1f625b6d62a4e09a749a2a0d7f5deb2c06c
+Author: VITP <vadim2003plamadeala@gmail.com>
+Date:   Wed Mar 26 21:34:49 2025 +0200
+
+    all tests implemented
+
+commit bdc656926391823e23801e2072294f83a16795e9
+Author: VITP <vadim2003plamadeala@gmail.com>
+Date:   Wed Mar 26 19:20:18 2025 +0200
+
+    all functions aside last 2
+
+commit a81014b26a1dd6ac01198c9307e608f5f7a6fc19
+Author: VITP <vadim2003plamadeala@gmail.com>
+Date:   Tue Mar 25 18:29:16 2025 +0200
+
+    task prepared, only implementation remain
+
+commit 2d4c9d569afe4ad14e7f590c1c34f884a85959d6
+Author: VITP <vadim2003plamadeala@gmail.com>
+Date:   Tue Mar 25 16:33:22 2025 +0200
+
+    threadPool executor implemented
+
+commit bbc9ceaee0bad1f97cc047ab68f07dcfd63e57b6
+Author: VITP <vadim2003plamadeala@gmail.com>
+Date:   Tue Mar 25 09:18:18 2025 +0200
+
+    Initial commit

@@ -1,0 +1,100 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Profile</title>
+  <link rel="stylesheet" href="{% static 'styles/profile.css' %}" />
+</head>
+<body>
+  <!-- Buton X -->
+  <a href="{% url 'dashboard' %}" class="close-button">&times;</a>
+
+  <!-- Wrapper: poză + info -->
+  <div class="profile-wrapper">
+    <!-- Poza cu ramă -->
+    <div class="profile-frame">
+      <img src="{% static 'images/profile_photo.jpg' %}" alt="Profile" class="profile-pic">
+    </div>
+
+    <!-- Text info în dreapta pozei -->
+    <div class="profile-info">
+      <p class="profile-username">andreea.toaca</p>
+      <p class="profile-title">Title to be proud of...</p>
+    </div>
+  </div>
+
+          <!-- Personalizare cărți – dreapta sus -->
+    <div class="card-customization">
+      <img src="{% static 'images/card3.png' %}" alt="Card Front" class="card-front">
+      <img src="{% static 'images/card4.png' %}" alt="Card Back" class="card-back">
+    </div>
+
+  <!-- Achievements bar -->
+  <div class="achievements-wooden-box">
+    <span class="achievements-text">Achievements: <span class="highlight">30/45</span></span>
+  </div>
+
+  <!-- Achievements list -->
+  <div class="achievement-list">
+
+    <div class="achievement-item">
+      <div class="achievement-text">
+        <p class="achievement-title">NameAchievementLaterAsTitle</p>
+        <p class="achievement-desc">What to do in order to complete the achievement (explanations and crap)</p>
+      </div>
+      <div class="achievement-progress">20/100</div>
+    </div>
+
+    <div class="achievement-item">
+      <div class="achievement-text">
+        <p class="achievement-title">Collector of Lost Coins</p>
+        <p class="achievement-desc">Find all hidden coin stacks across the 3 maps</p>
+      </div>
+      <div class="achievement-progress">85/100</div>
+    </div>
+
+    <div class="achievement-item">
+      <div class="achievement-text">
+        <p class="achievement-title">Speedrun Master</p>
+        <p class="achievement-desc">Complete the game under 15 minutes without hints</p>
+      </div>
+      <div class="achievement-progress">12/15</div>
+    </div>
+
+    <div class="achievement-item">
+      <div class="achievement-text">
+        <p class="achievement-title">Loyal Login</p>
+        <p class="achievement-desc">Log in for 7 days in a row</p>
+      </div>
+      <div class="achievement-progress">7/7</div>
+    </div>
+
+    <div class="achievement-item">
+      <div class="achievement-text">
+        <p class="achievement-title">The Explorer</p>
+        <p class="achievement-desc">Visit every section of the map at least once</p>
+      </div>
+      <div class="achievement-progress">9/12</div>
+    </div>
+
+    <div class="achievement-item">
+      <div class="achievement-text">
+        <p class="achievement-title">Puzzle Genius</p>
+        <p class="achievement-desc">Solve 50 puzzles without using hints</p>
+      </div>
+      <div class="achievement-progress">32/50</div>
+    </div>
+
+  </div>
+
+<div class="rotate-message">
+  <div class="rotate-content">
+    <p>PLEASE ROTATE YOUR PHONE</p>
+    <img src="{% static 'images/rotate_phone.png' %}" alt="Rotate phone" />
+  </div>
+</div>
+
+</body>
+</html>

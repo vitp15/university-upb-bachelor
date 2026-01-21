@@ -1,0 +1,5 @@
+Run=./tema3_blas: N=200: Time=0.008590
+Run=./tema3_blas: N=300: Time=0.018671
+Run=./tema3_blas: N=600: Time=0.183719
+Run=./tema3_blas: N=1000: Time=0.108484
+Run=./tema3_blas: N=1500: Time=3.799028

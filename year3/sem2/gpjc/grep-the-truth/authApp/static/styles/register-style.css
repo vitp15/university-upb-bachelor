@@ -1,0 +1,168 @@
+/* === Page Layout === */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Fredoka', sans-serif;
+    background: url("../images/register/background.jpg") no-repeat center center fixed;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* === Main Wrapper === */
+.register-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    top: 8%;
+    flex-wrap: nowrap;
+    transform-origin: top center;
+}
+
+/* === Register Box === */
+.register-container {
+    background-color: #fbeec1;
+    padding: 2px 30px 0px 30px;
+    border-radius: 40px;
+    width: 350px;
+    height: 450px;
+    text-align: left;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    z-index: 1;
+    position: relative;
+}
+
+/* === Title === */
+.register-container h2 {
+    text-align: center;
+    color: #3b2e1a;
+    font-size: 28px;
+    font-family: 'Luckiest Guy', cursive;
+    letter-spacing: 1px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+/* === Inputs & Button === */
+.register-container form input,
+.register-container form button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    font-size: 16px;
+    font-family: inherit;
+    border-radius: 10px;
+    box-sizing: border-box;
+}
+
+.register-container form input {
+    border: 2px solid #8b5e3c;
+    background-color: #fffefb;
+}
+
+/* Submit Button */
+.register-container form button {
+    width: 100%;
+    padding: 12px;
+    background-color: #2e8b57;        /* verde închis mai saturat */
+    color: #f9eec0;                   /* crem-gălbui ca text */
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    text-transform: uppercase;        /* textul devine LOGIN, REGISTER etc. */
+    cursor: pointer;
+    box-shadow: 0 4px 0 #1e5f3c;      /* umbră în partea de jos */
+    transition: background-color 0.3s ease;
+}
+
+.register-container form button:hover {
+    background-color: #256f47;
+    box-shadow: 0 2px 0 #1e5f3c;
+    transform: translateY(2px);
+}
+
+.register-container form label {
+    font-weight: bold;
+    color: black;
+}
+
+/* === Decorations === */
+
+/* Detective Image */
+.detective-image {
+    position: absolute;
+    width: 59%;
+    max-width: 250px;
+    height: 84%;
+    top: 25%;
+    left: -51%; 
+    z-index: 2;
+}
+
+/* Title SVG */
+.register-title-svg{
+    position:absolute;
+    top:-40%;
+    left:50%;
+    width:85%;
+    max-width:450px;
+    height:auto;
+    transform:translateX(-50%);
+}
+
+/* Donkey Image */
+.donkey-image {
+    position: absolute;
+    width: 45%;
+    max-width: 250px;
+    height: auto;
+    bottom: 39%;
+    left:95%;
+}
+
+/* Playing Cards */
+.card-top-left {
+    position: absolute;
+    top: -30%;
+    left: -25%;
+    height: 30%;
+    transform: rotate(20deg);
+}
+
+.card-top-right {
+    position: absolute;
+    top: -36%; 
+    right: -25%;
+    height: 30%;
+    transform: rotate(20deg);
+}
+
+.card-bottom-right {
+    position: absolute;
+    bottom: 10%;
+    right: -39%;
+    height: 30%;
+    transform: rotate(20deg);
+    z-index: 2;
+}
+
+.card-bottom-left {
+    position: absolute;
+    bottom: -19%;
+    left:-38%;
+    height: 28%;
+    transform: rotate(-20deg);
+    z-index: 2;
+}
+
+/* === Responsive Scale for Small Screens === */
+@media (max-width: 700px) {
+    .register-wrapper {
+        transform: scale(0.5);
+    }
+}

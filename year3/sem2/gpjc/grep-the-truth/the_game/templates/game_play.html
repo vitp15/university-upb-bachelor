@@ -1,0 +1,90 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Game {{ game.id }}</title>
+  <style>
+    .current { font-weight: bold; color: blue; }
+  </style>
+</head>
+<body>
+  <h1>Game {{ game.id }}</h1>
+
+  <ul id="players-list">
+    {% for gp in players %}
+      <li data-user="{{ gp.user.username }}">
+        {{ gp.order }}. {{ gp.user.username }}
+      </li>
+    {% endfor %}
+  </ul>
+
+  <p>Last played: <span id="last-played">
+    {{ game.curr_card }} × {{ game.last_cards_count }}
+  </span></p>
+  <p>Time remaining: <span id="timer">{{ game.time_remaining }}</span>s</p>
+
+  <div id="play-controls" style="display:none">
+    <select id="rank">
+      {% for val,name in Card.Rank.choices %}
+        <option value="{{ val }}">{{ name }}</option>
+      {% endfor %}
+    </select>
+    <select id="suit">
+      {% for val,name in Card.Suit.choices %}
+        <option value="{{ val }}">{{ name }}</option>
+      {% endfor %}
+    </select>
+    <input id="count" type="number" min="1" max="{{ my_hand.count }}" value="1"/>
+    <button id="play-btn">Play</button>
+  </div>
+
+  <!-- <script>
+    const me     = "{{ request.user.username }}";
+    const gameId = "{{ game.id }}";
+    const socket = new WebSocket(
+      (location.protocol==="https:"?"wss":"ws")
+      + "://" + location.host
+      + `/ws/game/${gameId}/`
+    );
+
+    function startTimer(sec) {
+      let t = sec;
+      const el = document.getElementById("timer");
+      clearInterval(window._timer);
+      window._timer = setInterval(()=>{
+        el.innerText = t;
+        if (t-- <= 0) {
+          clearInterval(window._timer);
+          socket.send(JSON.stringify({action:"skip"}));
+        }
+      },1000);
+    }
+
+    socket.onmessage = e => {
+      const msg = JSON.parse(e.data);
+      if (msg.action === "init" || msg.action === "update") {
+        // evidențiere current
+        document.querySelectorAll('#players-list li').forEach(li=>{
+          li.classList.toggle("current", li.dataset.user===msg.current);
+        });
+        document.getElementById("last-played").innerText =
+          `${msg.curr_card} × ${msg.last_count}`;
+        startTimer(msg.remaining);
+        // arată controalele doar la rândul meu
+        document.getElementById("play-controls").style.display =
+          msg.current===me ? 'block' : 'none';
+      }
+    };
+
+    document.getElementById("play-btn").onclick = () => {
+      socket.send(JSON.stringify({
+        action: "play",
+        rank:  document.getElementById("rank").value,
+        suit:  document.getElementById("suit").value,
+        count: document.getElementById("count").value
+      }));
+    };
+  </script> -->
+</body>
+</html>

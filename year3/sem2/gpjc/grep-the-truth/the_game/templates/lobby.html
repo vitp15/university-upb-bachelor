@@ -1,0 +1,17 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Lobby</title>
+  <link rel="stylesheet" type="text/css" href="{% static 'styles/lobby.css' %}?{% now 'U' %}">
+</head>
+<body>
+  <div class="player-count" id="playerCount">0 / {{ gametype.total_players }}</div>
+  <div id="ws-config"
+       data-gametype-id="{{ gametype.id }}"
+       data-total-players="{{ gametype.total_players }}"
+       class="hidden"></div>
+  <script src="{% static 'js/lobby.js' %}"></script>
+</body>
+</html>

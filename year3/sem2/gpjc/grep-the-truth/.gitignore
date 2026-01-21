@@ -1,0 +1,6 @@
+**/venv/*
+**/venv*/*
+**/__pycache__/*
+run_source_venv.sh
+**/staticfiles/*
+.env

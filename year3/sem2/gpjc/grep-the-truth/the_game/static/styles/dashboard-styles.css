@@ -1,0 +1,479 @@
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    font-family: 'Fredoka', sans-serif;
+    background: url("../images/background.png") no-repeat center center fixed;
+    background-size: cover;
+    overflow: auto;
+}
+
+/* Bara de sus fără imagine, doar dreptunghi */
+.top-bar {
+    max-width: 90%;
+    margin: 10px auto;
+    height: 70px;
+    background-color: #a32910; /* culoare maro închisă pentru efect de lemn */
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 30px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.topbar-icons {
+    display: flex;
+    align-items: center;
+    gap: 20px;  /* spațiu între iconițe */
+    margin-right: 20px;
+}
+
+.icon-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    margin: 0;
+}
+
+.icon-button img {
+    width: 36px;
+    height: 36px;
+    transition: transform 0.2s ease;
+}
+
+.icon-button img:hover {
+    transform: scale(1.1);
+}
+
+.friends-button img {
+    width: 65px;
+    height: 65px;
+}
+
+.menu-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+#menu-toggle {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+
+#menu-toggle img {
+    width: 36px;
+    height: 36px;
+}
+
+#dropdown-menu {
+    top: 55px;
+    background-color: rgba(150, 75, 75, 0.95);
+    border-radius: 10px;
+    padding: 10px 0;
+    position: absolute;
+    right: -30px;
+    min-width: 180px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    z-index: 1001;
+}
+
+#dropdown-menu ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+#dropdown-menu li {
+    padding: 12px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+#dropdown-menu li:last-child {
+    border-bottom: none;
+}
+
+#dropdown-menu li a,
+.logout-btn {
+    color: white;
+    background: none;
+    border: none;
+    text-align: left;
+    width: 100%;
+    font-family: inherit;
+    font-size: inherit;
+    cursor: pointer;
+    text-decoration: none;
+    display: block;
+    font-weight: 500;
+}
+
+#dropdown-menu li:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.hidden {
+    display: none;
+}
+
+/* Stil pentru coin-info */
+.coins-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-right: 10px;
+}
+
+.coin-box {
+    position: relative;
+    width: 160px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.rectangle-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    z-index: 0;
+}
+
+.coin-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    font-weight: bold;
+    color: black;
+}
+
+.coin-content img {
+    height: 66px;
+    margin-right: -10px;
+    margin-left: -30px; 
+}
+
+.coin-content span {
+    font-weight: bold;
+    font-size: 18px;
+    margin-left: 8px;
+}
+
+/* Profile box */
+.profile-wrapper {
+    display: flex;
+    align-items: center;
+    margin-right: auto;
+    gap: 10px;
+}
+
+.profile-frame {
+    display: flex;
+    justify-content: center; /* centrare orizontală */
+    align-items: center;     /* centrare verticală */
+    padding: 2px;
+    background: #8B4513;
+    border: 3px solid #5C3317;
+    border-radius: 8px;
+    box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.4),
+                0 2px 6px rgba(0, 0, 0, 0.5);
+    width: 60px;   /* asigură lățime fixă */
+    height: 60px;  /* și înălțime fixă */
+}
+
+.profile-pic {
+    height: 52px;
+    width: 52px;
+    object-fit: cover;
+    border-radius: 3px;
+}
+
+.username-box {
+    color: white;
+    font-weight: bold;
+    font-size: 16px;
+    font-family: 'Fredoka', sans-serif;
+}
+
+.status-text {
+    font-size: 16px;
+    color: #ffd9b3;
+    display: block;
+    margin-top: 2px;
+}
+
+/* Chat button */
+
+.chat-button {
+    position: fixed;
+    bottom: 15px;
+    left: 15px;
+    z-index: 1000;
+}
+
+.chat-button button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+
+.chat-button img {
+    width: 70px;
+    height: 70px;
+    transition: transform 0.2s ease;
+}
+
+.chat-button img:hover {
+    transform: scale(1.1);
+}
+
+.chat-circle {
+    width: 70px;
+    height: 70px;
+    background-color: #FFE2BF;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* Continue to the game button */
+.continue-form {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+.continue-btn {
+  background-color: #FFE2BF;
+  color: black;
+  border: none;
+  padding: 14px 32px;
+  font-size: 18px;
+  font-weight: bold;
+  border-radius: 16px;
+  font-family: 'Fredoka', sans-serif;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
+  transition: transform 0.2s ease;
+}
+
+.continue-btn:hover {
+    transform: scale(1.05);
+}
+
+/* Select game button */
+
+.dropdown-container {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  width: 320px;
+  text-align: center;
+  font-family: 'Fredoka', sans-serif;
+  display: flex;
+  flex-direction: column-reverse; /* deschidere în sus */
+}
+
+.dropdown-list,
+.dropdown-selected {
+  background-color: #FFE2BF;
+  color: black;
+  font-size: 18px;
+  border-radius: 16px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+  user-select: none;
+}
+
+.dropdown-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.dropdown-list li {
+  padding: 14px 0;
+  border-bottom: 1px solid #c0a070;
+}
+
+.dropdown-list li:last-child {
+  border-bottom: none;
+}
+
+.dropdown-selected {
+  position: relative;
+  padding: 14px 20px;
+  font-weight: bold;
+  text-align: center;
+  font-size: 18px;
+  background-color: #FFE2BF;
+  border-radius: 16px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+}
+
+.arrow {
+  position: absolute;
+  left: 16px; /* fix la stânga */
+  top: 50%;
+  transform: translateY(-50%);
+  color: red;
+}
+
+.hidden {
+  display: none;
+}
+
+/* Gamers lobby */
+
+.card-container {
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  margin-top: 60px;
+  flex-wrap: nowrap;
+}
+
+.card {
+  width: 280px;
+  height: 380px;
+  background-color: rgba(0, 0, 0, 0.2); /* opacitate */
+  border-radius: 25px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.2s ease;
+}
+
+.card:hover {
+  transform: scale(1.05);
+  cursor: pointer;
+}
+
+.card img {
+  width: 40px;
+  height: 40px;
+}
+
+/* User card */
+
+.profile-card {
+  flex-shrink: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+
+.profile-pic-lobby {
+  width: 170px !important;
+  height: 150px !important;
+  border-radius: 6px;
+}
+
+.profile-title {
+  color: #ffd9b3;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.profile-username {
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+/* Hide the warning */
+.rotate-warning {
+  display: none;
+}
+
+/* Detecting portrait mode */
+
+@media screen and (orientation: portrait) {
+  .rotate-warning {
+    display: flex;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #5C2200;
+    color: white;
+    flex-direction: column;
+    justify-content: top center;
+    align-items: center;
+    gap: 20px;
+    text-align: center;
+    font-size: 20px;
+    padding: 20px;
+    padding-top: 50%;
+  }
+
+  /* Show the warning */
+  .rotate-warning img {
+    width: 100px;
+    height: auto;
+  }
+
+  /* Hide the dashboard */
+  .dashboard-wrapper {
+    display: none;
+  }
+}
+
+.buttons-wrapper {
+  bottom: 20px;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 30px;
+  z-index: 1000;
+}
+
+/* Scale for phones */
+
+@media screen and (orientation: landscape) and (max-width: 1000px) {
+  .dashboard-wrapper {
+    position: relative;
+    transform: scale(0.6);
+    transform-origin: top center;
+    padding-bottom: 13%;
+  }
+
+  .card-container {
+    gap: 25px;
+  }
+
+  .card {
+    width: 300px;
+    height: 320px;
+  }
+
+  .profile-pic-lobby {
+    width: 130px !important;
+    height: 110px !important;
+  }
+
+  .profile-title,
+  .profile-username {
+    font-size: 15px;
+  }
+}

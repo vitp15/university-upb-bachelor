@@ -1,0 +1,142 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'styles/dashboard-styles.css' %}?{% now 'U' %}">
+</head>
+<body>
+    <!-- Portrait mode -->
+    <div class="rotate-warning">
+        <img src="{% static 'images/rotate.png' %}" alt="Landscape Warning">
+        <p>PLEASE ROTATE YOUR PHONE</p>
+    </div>
+    <!-- Landscape mode -->
+    <div class="dashboard-wrapper">
+        <!-- Bara de sus -->
+        <div class="top-bar">
+            <!-- Profile Section -->
+            <div class="profile-wrapper">
+                <div class="profile-frame">
+                    <img src="{% static 'images/profile-pic.jpg' %}" alt="Profile Picture" class="profile-pic">
+                </div>
+                <div class="username-box">
+                    <span class="username-text">{{request.user.username}}</span>
+                    <span class="status-text">Horse Rider BABY!</span>
+                </div>
+            </div>
+
+            <!-- Coin Info -->
+            <div class="coins-wrapper">
+                <div class="coin-box">
+                    <img class="rectangle-bg" src="{% static 'images/Rectangle.png' %}" alt="rectangle">
+                    <div class="coin-content">
+                        <img src="{% static 'images/gold-coin.svg' %}" alt="gold">
+                        <span>99999999</span>
+                    </div>
+                </div>
+                <div class="coin-box">
+                    <img class="rectangle-bg" src="{% static 'images/Rectangle.png' %}" alt="rectangle">
+                    <div class="coin-content">
+                        <img src="{% static 'images/silver-coin.svg' %}" alt="silver">
+                        <span>66666666</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Icon Buttons -->
+            <div class="topbar-icons">
+                <form action="{% url 'dashboard' %}" method="get">
+                    <button type="submit" class="icon-button">
+                        <img src="{% static 'images/shop.svg' %}" alt="Shop">
+                    </button>
+                </form>
+                <form action="{% url 'dashboard' %}" method="get">
+                    <button type="submit" class="icon-button friends-button">
+                        <img src="{% static 'images/friends.svg' %}" alt="Friends">
+                    </button>
+                </form>
+            </div>
+
+            <!-- Meniu dropdown -->
+            <div class="menu-wrapper">
+                <button id="menu-toggle">
+                    <img src="{% static 'images/menu-bar.svg' %}" alt="Menu">
+                </button>
+                <div id="dropdown-menu" class="hidden">
+                    <ul>
+                        <li><a href="#">INBOX</a></li>
+                        <li><a href="#">Daily Rewards</a></li>
+                        <li><a href="#">Feedback</a></li>
+                        <li><a href="#">Profile</a></li>
+                        <li><a href="#">Settings</a></li>
+                        <li>
+                            <form action="{% url 'logout' %}" method="post">
+                                {% csrf_token %}
+                                <button type="submit" class="logout-btn">Logout</button>
+                            </form>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lobby -->
+        <div class="card-container">
+            <!-- Card 1 -->
+            <div class="card">
+                <img src="{% static 'images/plus-square.svg' %}" alt="Add Player">
+            </div>
+
+            <!-- Card 2 - cu profil -->
+            <div class="card profile-card">
+                <div class="profile-title">Horse Rider BABY!</div>
+                <img src="{% static 'images/profile-pic.jpg' %}" alt="Profile Picture" class="profile-pic-lobby">
+                <div class="profile-username">{{ request.user.username }}</div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="card">
+                <img src="{% static 'images/plus-square.svg' %}" alt="Add Player">
+            </div>
+
+            <!-- Card 4 -->
+            <div class="card">
+                <img src="{% static 'images/plus-square.svg' %}" alt="Add Player">
+            </div>
+        </div>
+
+        <div class="buttons-wrapper">
+             <!-- Global chat -->
+            <form action="{% url 'dashboard' %}" method="get" class="chat-button">
+                <div class="chat-circle">
+                    <button type="submit">
+                        <img src="{% static 'images/chat.svg' %}" alt="Chat Icon">
+                    </button>
+                </div>
+            </form>
+            <!-- Continue button -->
+            <form action="{% url 'lobby' %}" method="get" class="continue-form">
+				<input type="hidden" name="gametype_id" id="gametype-input" value="">
+				<button type="submit" class="continue-btn">Continue</button>
+			</form>
+
+            <!-- Select game -->
+            <div class="dropdown-container">
+				<div id="dropdown-selected" class="dropdown-selected">
+					<span class="arrow">▲</span> 
+					<span id="selected-text">Select Game Mode</span>
+				</div>
+				<ul id="dropdown-list" class="dropdown-list hidden">
+					{% for gametype in gametypes %}
+						<li class="dropdown-option" data-id="{{ gametype.id }}">{{ gametype.name }}</li>
+					{% endfor %}
+				</ul>
+			</div>
+        </div>
+    </div>
+	<script src="{% static 'js/dashboard.js' %}"></script>
+</body>
+</html>
