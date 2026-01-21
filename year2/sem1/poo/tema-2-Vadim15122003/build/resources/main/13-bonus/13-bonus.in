@@ -1,0 +1,24 @@
+adauga_student - licenta - Alice
+adauga_student - licenta - Carol
+adauga_student - licenta - Bob
+adauga_student - licenta - Nicu
+adauga_student - licenta - Ion
+citeste_mediile
+adauga_curs - licenta - AA - 2
+adauga_curs - licenta - POO - 1
+posteaza_mediile
+adauga_curs - licenta - SO - 1
+adauga_preferinte - Alice - SO
+adauga_preferinte - Bob - SO - AA
+adauga_preferinte - Carol - SO
+adauga_preferinte - Ion - SO
+adauga_preferinte - Nicu - SO
+repartizeaza
+posteaza_curs - AA
+posteaza_curs - SO
+posteaza_curs - POO
+posteaza_student - Alice
+posteaza_student - Bob
+posteaza_student - Nicu
+posteaza_student - Ion
+posteaza_student - Carol

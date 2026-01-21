@@ -1,0 +1,16 @@
+I create tms file with a java program that i also placed in archive.
+
+First I make initial state start and its aviable cases
+Then I make state that go throght banda and memorize in q state information
+In the place of . I write 0 and in the place of - 1, for example if q state go
+throght ..-. at the end state will be q0010, when they found * , / or _ i idenficate
+letter at this moment and then go back and place it at start , when we go back,
+replace all symbols with #, then repeat this for all banda.
+
+At the end we have words at the start and # simbols in the rest, with rmDiez state,
+we remove all # from banda.
+
+At this moment we have only decoded words on banda, with searchH state we search
+word HELP on banda from start to the end, if we found it finish in state Y, if
+no go back from end to start and search word SOS if we found it finish in state Y,
+if no finish with state N

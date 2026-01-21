@@ -1,0 +1,11 @@
+{"stocksToBuy":["GOOGL","CSCO","JPM","ABNB","MSFT","COST","T","V","NFLX","META","GOOG","NVDA","BAC","KO","TMUS","PG","ADBE","AMZN","WMT"]}
+{"stocks":[],"accounts":[{"currencyName":"USD","amount":"1400.00"},{"currencyName":"EUR","amount":"90.00"}]}
+{"stocks":[{"stockName":"GOOGL","amount":1}],"accounts":[{"currencyName":"USD","amount":"1265.02"},{"currencyName":"EUR","amount":"90.00"}]}
+{"stocks":[{"stockName":"GOOGL","amount":1},{"stockName":"AAPL","amount":1}],"accounts":[{"currencyName":"USD","amount":"1079.43"},{"currencyName":"EUR","amount":"90.00"}]}
+Insufficient amount in account for buying premium option
+User with email bob.stucky@email.com is already a premium user
+{"email":"bob.stucky@email.com","firstname":"Bob","lastname":"Stucky","premium":"true","address":"687 Swanson Dr. New York NY 10024","friends":[]}
+{"stocks":[],"accounts":[{"currencyName":"USD","amount":"0.00"}]}
+{"email":"john.doe@email.com","firstname":"John","lastname":"Doe","address":"1401 Stoltenberg Islands Geralynstad SD 36945","friends":[]}
+{"stocks":[{"stockName":"GOOGL","amount":1}],"accounts":[{"currencyName":"USD","amount":"5.02"}]}
+{"email":"john.doe@email.com","firstname":"John","lastname":"Doe","premium":"true","address":"1401 Stoltenberg Islands Geralynstad SD 36945","friends":[]}

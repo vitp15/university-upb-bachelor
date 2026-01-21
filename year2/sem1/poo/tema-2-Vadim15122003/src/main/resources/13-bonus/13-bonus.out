@@ -1,0 +1,27 @@
+***
+Bob - 9.2
+Alice - 8.5
+Carol - 8.0
+Ion - 7.5
+Nicu - 7.5
+***
+AA (2)
+Alice - 8.5
+Ion - 7.5
+Nicu - 7.5
+***
+SO (1)
+Bob - 9.2
+***
+POO (1)
+Carol - 8.0
+***
+Student Licenta: Alice - 8.5 - AA
+***
+Student Licenta: Bob - 9.2 - SO
+***
+Student Licenta: Nicu - 7.5 - AA
+***
+Student Licenta: Ion - 7.5 - AA
+***
+Student Licenta: Carol - 8.0 - POO
