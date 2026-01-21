@@ -1,0 +1,61 @@
+On local checker: 100 + 20 from valgrind
+
+In function main we open files from where we will read and write data, also we create all lists that we will need:
+banda - here we will have current position add also all our list
+undo, redo - stiva where we will save positions to can to undo or redo to them
+instructions - coada where we will save instructions that will be executed when we will get instruction EXECUTE
+For instructions that are saved in this coada we have ids to be easyly to operate with them and ids are this:
+0 - MOVE_LEFT
+1 - MOVE_RIGHT
+2 - MOVE_LEFT_CHAR <c>
+3 - MOVE_RIGHT_CHAR <c>
+4 - INSERT_LEFT <c>
+5 - INSERT_RIGHT <c>
+6 - WRITE <c>
+(This instruction will executed only if we get instruction EXECUTE, other will be executed imediatly)
+Then we read instruction from file in, and in if/else statment we detect them and execute.
+
+Instruction MOVE_LEFT:
+If we are not at the first position 
+add curent position in undo list then set curent position from banda left by one, if we are at first position
+we dont do anything, and clear list redo
+
+MOVE_RIGHT:
+Add curent position in undo list then 
+if we arent at last position from list move curent position right by one else create new position with
+charcter # in right and move on them, and clear list redo
+
+MOVE_LEFT_CHAR <c>:
+Search char c in left side of our list from current position , if they found 
+move current position on them, if not write ERROR in out file
+
+MOVE_RIGHT_CHAR <c>:
+Search char c in right side of our list from current position , if they found move current position on them,
+if not create new position with charcter # at the final of the list and move on them
+
+INSERT_LEFT <c>:
+If we arent at first position create new celula for list with character c and insert it in the left of current,
+else write in out file ERROR
+
+INSERT_RIGHT <c>:
+Create new celula for list with character c and insert it in the right of current
+
+WRITE <c>:
+Rewrite character from curent position wich c, and clear lists undo and redo
+
+EXECUTE:
+Extract instruction from coada ,,instructions" and execute them
+
+SHOW_CURRENT:
+Write character from current position in file out
+
+SHOW:
+Write all charcters from list in file out, current character write between | |
+
+UNDO:
+Add current position in redo list then extract position from undo list and set curent position from banda on them
+
+REDO:
+Add current position in undo list then extract position from redo list and set curent position from banda on them
+
+At the final we free all memory used.

@@ -1,0 +1,55 @@
+local 120 pct
+
+Tema3:
+    Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem 
+    Ipsum has been the industry's standard dummy text ever since the 1500s, when an 
+    unknown printer took a galley of type and scrambled it to make a type specimen book.
+    It has survived not only five centuries, but also the leap into electronic typesetting,
+    remaining essentially unchanged. It was popularised in the 1960s with the release of
+    Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing
+    software like Aldus PageMaker including versions of Lorem Ipsum.
+
+    Keep calm it's just a joke:)
+    In this program we will solve two tasks. At first task we need to determinate number
+    of zones from grpah (with bidirectional paths) and also the MST (Minimum spanning tree)
+    for each zone. Then we need to determinate cost for each MST from each zone.
+    In the second task we also have a graph (not bidirectional paths). We need to determinate
+    Minimum cost path with Dijkstra algoritm from Island node to Corabie node. (we will evaluate
+    not path cost but a score that equals node_depth / path_cost because of special conditions)
+    Then we need to found the minimum depth on this path and to determinate cost of path and how
+    many paths we need to make to get all kgs of treasure to our ship
+
+Graph structure:
+    char **name - here we will sotre all name of nodes (indexes will be like an personal
+    id for each of them)
+    int *depth - here we will store depth for task2 for each node at the same index as
+    name
+    int n - number of nodes
+    Arc *arce - adjacency list with our paths and cots of them (each member of this
+    structure has direction where path go and cost of this path also pointer urm if we
+    will have more paths from a node)
+
+How we solve tasks:
+Task1:
+    First read data from input file and make our graph from them.
+    Then make paths bidirectionals. After that found max number of zones
+    and also store zone of each element in a vector (zones). Then we need
+    to calculate sum of costs for paths from all zones. We store them
+    in a vector and then sort with qsort. At the final write in output file
+    number of zones and costs for each zone (sorted from vector).
+Task2:
+    First of all read data from input file and make our graph from them.
+    Also read depth values from input file and save it in depth vector from graph.
+    In the same way read kg value and store them in a local variable. Identify
+    island and ship index and store them in local variables. After that check if
+    we have path from ship to island and from island to ship if no write coresponding
+    message in output file. If this two paths exist create a vector where we will
+    store costs to get at each index by our path. Then determinate best path with
+    Dijkstra algoritm and save them in a vector. (This path from vector will be
+    reversed from ship to island we will reverse them to be back from island to ship)
+    Go through this vector and write path in output file and also calculate sum of
+    costs of this path and find minimum depth (this will be max kg that they can take
+    with us on one way) after that calculate how paths we need to make to take all
+    treasure with us at ship. At the final write in output file total cost, maxim
+    kg that they can take at one time and number of paths that we need to make to
+    take all treasure in ship.

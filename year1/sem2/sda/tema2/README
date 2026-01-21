@@ -1,0 +1,46 @@
+(local: 120pct)
+
+This program comprime your image file PPM format and a size that equals with power of two
+Executable name is quadtree they can gain this arrguments:
+-c1 factor input_file.ppm output_file:
+    If you run program with this argument , program will create a quaternary tree (with blocks
+    that contains average of color <= factor) and then will write in output file number of 
+    tree nivels, number of blocks that are saved as one color and maximum length of trees blocks.
+-c2 factor input_file.ppm output_file:
+    If you run program with this argument , program will create a quaternary tree (with blocks
+    that contains average of color <= factor) and then will write in output file (binary file) 
+    size of image and then all data from tree like this: if node pixel is NULL write 0 (type)
+    else write 1 and then RGB values.
+-d input_file output_file.ppm
+    This option get input file (that is a comprimed file of ppm) and create a ppm image from them
+
+How this work:
+If we are in -c1 or -c2 option create tree from input ppm file. Make this by reading all data and add them
+in a matrix of pixels , then check similarity of color by blocks in matrix and if they are <= factor that is
+given in argument return average color of this block and save this pixel in tree node, else create tree
+descendents and cut block in four and then verify similarity of color on each block. Use a coada struct to
+save blocks there we will check similarity.
+
+Then in -c1 case use a CoadaParcurgere to go through the tree and when we first time found a node with nonull
+pixel (this will be block with the biggest lenght) save its length (size / 2^(nive - 1)). Also ever time when
+a pixel is not null this is a block and because of these increase nr_blocks by one. To deternimate tree nivel
+we use coada and two variables "on_curr_niv" and "on_next_niv" , in on_curr_niv we save number of nodes that
+we have to check at this nivel, ever time when we check one node decrease it by one. If on_curr_niv become 0
+go to next nivel (niv++, on_curr_niv = on_nex_niv , and on_next_niv reset to 0), ever time when a node have
+descendents inrease on_next_niv by number of descenedts. When we determinate all data what we need write them
+in output file.
+
+In -c2 case first write image size in binary file and then go through the tree using a CoadaParcurgere and
+write all data in binary file given as argument. If node pixel is NULL write 0 (type) else write 1 and then
+RGB values.
+
+In -d case read data from comprimed file and create tree (using Coada to save nodes where we will place descendents),
+if type are 0 this node will be a node with descendents else it will be a node with pixel, if it's a node with pixel
+read and save pixel RGB values. Then create a matrix of pixels using this tree. (Filling necesary submatrix with
+pixel from node). Then write all this pixel data in output file that is PPM type. (first write necesary declaration
+in ppm header file then data with fwrite).
+
+Coada is used to go through tree by nivels from left to right.
+Tree is a quaternary tree that have pixel (if similarity of all pixels from that block are <= factor) or four
+descendents (node is one block from image, it's descnednts are this block shared in four equals smaller blocks)
+Pixel have 3 unsigned char data where is stored RGB values.
