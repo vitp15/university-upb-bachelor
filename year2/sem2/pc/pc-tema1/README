@@ -1,0 +1,30 @@
+Solved tasks: all (local 100 points)
+
+Useful files that i created (in lib/ and include/, old files from this pakages i dont modifed,
+also I modify Makefile to compile program with my new files): 
+trie.c and utils.c, in trie.c I have functions to manipulate a trie.
+In utils.c other util functions (print ip or mac, get a mac entry or check if 2 mac's are equal)
+Also i create trie.h (for declaration of function and structure definitions) and utils.h (function declaration
+and typedefs for existent structs)
+
+First I read route tables and create trie from them.
+Check enthernet header if paket is to me or brodcast, else drop it.
+Then I check if ether type is IPv4 or ARP and handle this cases
+
+IPv4:
+Make all necesary tasks: verify checksum update ttl update checsum etc.
+If this message is to my router ip verify icmp header if it is a echo request respond to them
+with a echo reply (ICMP).
+Find best route for next ip (using trie). And get mac for next_hop (if i dont have it mac saved
+send a arp request to broadcast to the best route interface, and paket place in queue, when I recive
+arp reply, store mac and ip in arp table and then verify and send all pakets from queue for that i know their mac now)
+Update all necesary fields in ethermet and ip header and send packet to next hop
+Other cases: 
+- If ttl is < 1 send ICMP Time exceeded message back to source ip (also after icmp header add 
+old original ip header and first 8 bytes of its datagram)
+- If i dont found a route for destination ip send ICMP Destination unreachable message back to source ip 
+(also after icmp header add old original ip header and first 8 bytes of its datagram)
+
+ARP:
+(Case for requesting mac i described in IPv4 part)
+If it is a ARP request send back message with my mac

@@ -1,0 +1,206 @@
+{
+  "design": {
+    "design_info": {
+      "boundary_crc": "0x7A1AC25AC1621B5D",
+      "device": "xc7a100tcsg324-1",
+      "gen_directory": "../../../../tema_soc.gen/sources_1/bd/design_1",
+      "name": "design_1",
+      "rev_ctrl_bd_flag": "RevCtrlBdOff",
+      "synth_flow_mode": "Hierarchical",
+      "tool_version": "2023.2"
+    },
+    "design_tree": {
+      "automat_bauturi": ""
+    },
+    "ports": {
+      "b1": {
+        "direction": "I"
+      },
+      "b2": {
+        "direction": "I"
+      },
+      "b3": {
+        "direction": "I"
+      },
+      "clk": {
+        "type": "clk",
+        "direction": "I"
+      },
+      "in1": {
+        "direction": "I"
+      },
+      "in2": {
+        "direction": "I"
+      },
+      "o1": {
+        "direction": "O"
+      },
+      "o2": {
+        "direction": "O"
+      },
+      "o3": {
+        "direction": "O"
+      },
+      "o4": {
+        "direction": "O"
+      },
+      "o5": {
+        "direction": "O"
+      },
+      "rst": {
+        "type": "rst",
+        "direction": "I"
+      },
+      "state": {
+        "direction": "O",
+        "left": "5",
+        "right": "0"
+      }
+    },
+    "components": {
+      "automat_bauturi": {
+        "vlnv": "xilinx.com:module_ref:automat_bauturi:1.0",
+        "ip_revision": "1",
+        "xci_name": "design_1_automat_bauturi_0_0",
+        "xci_path": "ip\\design_1_automat_bauturi_0_0\\design_1_automat_bauturi_0_0.xci",
+        "inst_hier_path": "automat_bauturi",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "automat_bauturi",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "b1": {
+            "direction": "I"
+          },
+          "b2": {
+            "direction": "I"
+          },
+          "b3": {
+            "direction": "I"
+          },
+          "in1": {
+            "direction": "I"
+          },
+          "in2": {
+            "direction": "I"
+          },
+          "clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_RESET": {
+                "value": "rst",
+                "value_src": "constant"
+              }
+            }
+          },
+          "rst": {
+            "type": "rst",
+            "direction": "I"
+          },
+          "o1": {
+            "direction": "O"
+          },
+          "o2": {
+            "direction": "O"
+          },
+          "o3": {
+            "direction": "O"
+          },
+          "o4": {
+            "direction": "O"
+          },
+          "o5": {
+            "direction": "O"
+          },
+          "state": {
+            "direction": "O",
+            "left": "5",
+            "right": "0"
+          }
+        }
+      }
+    },
+    "nets": {
+      "automat_bauturi_0_o1": {
+        "ports": [
+          "automat_bauturi/o1",
+          "o1"
+        ]
+      },
+      "automat_bauturi_0_o2": {
+        "ports": [
+          "automat_bauturi/o2",
+          "o2"
+        ]
+      },
+      "automat_bauturi_0_o3": {
+        "ports": [
+          "automat_bauturi/o3",
+          "o3"
+        ]
+      },
+      "automat_bauturi_0_o4": {
+        "ports": [
+          "automat_bauturi/o4",
+          "o4"
+        ]
+      },
+      "automat_bauturi_0_o5": {
+        "ports": [
+          "automat_bauturi/o5",
+          "o5"
+        ]
+      },
+      "automat_bauturi_0_state": {
+        "ports": [
+          "automat_bauturi/state",
+          "state"
+        ]
+      },
+      "b1_0_1": {
+        "ports": [
+          "b1",
+          "automat_bauturi/b1"
+        ]
+      },
+      "b2_0_1": {
+        "ports": [
+          "b2",
+          "automat_bauturi/b2"
+        ]
+      },
+      "b3_0_1": {
+        "ports": [
+          "b3",
+          "automat_bauturi/b3"
+        ]
+      },
+      "clk_0_1": {
+        "ports": [
+          "clk",
+          "automat_bauturi/clk"
+        ]
+      },
+      "in1_0_1": {
+        "ports": [
+          "in1",
+          "automat_bauturi/in1"
+        ]
+      },
+      "in2_0_1": {
+        "ports": [
+          "in2",
+          "automat_bauturi/in2"
+        ]
+      },
+      "rst_0_1": {
+        "ports": [
+          "rst",
+          "automat_bauturi/rst"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,4 @@
+INFO: [VRFC 10-2263] Analyzing Verilog file "D:/SOC/tema2_soc/tema2_soc.srcs/sources_1/new/prefix_adder_16bit.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module prefix_adder_16bit
+INFO: [VRFC 10-2263] Analyzing Verilog file "D:/SOC/tema2_soc/tema2_soc.srcs/sim_1/new/sim.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module sim
