@@ -1,0 +1,73 @@
+{
+    "realm": "roomreserve",
+    "enabled": true,
+    "users": [
+        {
+            "username": "admin",
+            "enabled": true,
+            "emailVerified": true,
+            "firstName": "Admin",
+            "lastName": "User",
+            "email": "admin@roomreserve.local",
+            "credentials": [
+                {
+                    "type": "password",
+                    "value": "admin123"
+                }
+            ],
+            "realmRoles": [
+                "admin"
+            ]
+        },
+        {
+            "username": "user",
+            "enabled": true,
+            "emailVerified": true,
+            "firstName": "Normal",
+            "lastName": "User",
+            "email": "user@roomreserve.local",
+            "credentials": [
+                {
+                    "type": "password",
+                    "value": "user123"
+                }
+            ],
+            "realmRoles": []
+        }
+    ],
+    "roles": {
+        "realm": [
+            {
+                "name": "admin",
+                "description": "Administrator role"
+            }
+        ]
+    },
+    "clients": [
+        {
+            "clientId": "roomreserve-postman",
+            "enabled": true,
+            "publicClient": true,
+            "directAccessGrantsEnabled": true,
+            "redirectUris": [
+                "http://localhost/*"
+            ],
+            "webOrigins": [
+                "*"
+            ]
+        },
+        {
+            "clientId": "roomreserve-backend",
+            "enabled": true,
+            "publicClient": false,
+            "secret": "secret123",
+            "directAccessGrantsEnabled": true,
+            "redirectUris": [
+                "http://localhost/*"
+            ],
+            "webOrigins": [
+                "*"
+            ]
+        }
+    ]
+}

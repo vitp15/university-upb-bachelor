@@ -1,0 +1,27 @@
+global:
+  scrape_interval: 5s
+
+scrape_configs:
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  - job_name: 'room-service'
+    scrape_interval: 5s
+    static_configs:
+      - targets: ['room-service:8000']
+
+  - job_name: 'notification-service'
+    scrape_interval: 5s
+    static_configs:
+      - targets: ['notification-service:8000']
+
+  - job_name: 'user-service'
+    scrape_interval: 5s
+    static_configs:
+      - targets: ['user-service:8000']
+
+  - job_name: 'auth-service'
+    scrape_interval: 5s
+    static_configs:
+      - targets: ['auth-service:8000']

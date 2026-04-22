@@ -1,0 +1,242 @@
+version: "3.9"
+
+services:
+  rooms-db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: roomreserve
+      MYSQL_USER: roomreserve
+      MYSQL_PASSWORD: roomreserve
+    volumes:
+      - rooms-db-data:/var/lib/mysql
+      - ./mysql-init:/docker-entrypoint-initdb.d
+    networks:
+      - db_net
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: on-failure
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:24.0.5
+    command:
+      - "start-dev"
+      - "--hostname-strict=false"
+      - "--hostname-strict-https=false"
+      - "--import-realm"
+    environment:
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin
+      KC_HTTP_ENABLED: "true"
+      KC_PROXY: edge
+      # MySQL Persistence Configuration
+      KC_DB: mysql
+      KC_DB_URL: jdbc:mysql://rooms-db/keycloak
+      KC_DB_USERNAME: root
+      KC_DB_PASSWORD: root
+    ports:
+      - "8082:8080"
+    volumes:
+      - ./keycloak-import:/opt/keycloak/data/import
+    networks:
+      - gateway_net
+      - db_net
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: on-failure
+
+  notification-service:
+    build: ./notification-service
+    image: roomreserve/notification-service:v2
+    environment:
+      - DB_HOST=rooms-db
+      - DB_USER=roomreserve
+      - DB_PASSWORD=roomreserve
+      - DB_NAME=roomreserve
+      - DB_PORT=3306
+      - KEYCLOAK_URL=http://keycloak:8080
+      - KEYCLOAK_REALM=roomreserve
+      - KEYCLOAK_CLIENT_ID=roomreserve-backend
+      - KEYCLOAK_CLIENT_SECRET=secret123
+      - ROOT_PATH=/api/notifications
+    depends_on:
+      - rooms-db
+      - keycloak
+    networks:
+      - gateway_net
+      - db_net
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: on-failure
+
+
+
+  room-service:
+    build: ./room-service
+    image: roomreserve/room-service:v19
+    volumes:
+      - ./room-service/app:/app/app
+    environment:
+      DB_HOST: rooms-db
+      DB_USER: roomreserve
+      DB_PASSWORD: roomreserve
+      DB_NAME: roomreserve
+      DB_PORT: "3306"
+      KEYCLOAK_URL: http://keycloak:8080
+      KEYCLOAK_REALM: roomreserve
+      KEYCLOAK_CLIENT_ID: roomreserve-backend
+      KEYCLOAK_CLIENT_SECRET: secret123
+      ROOT_PATH: /api/rooms
+    depends_on:
+      - rooms-db
+      - keycloak
+
+    networks:
+
+      - gateway_net
+      - db_net
+    deploy:
+      replicas: 2
+      restart_policy:
+        condition: on-failure
+
+  gateway:
+    build: ./gateway
+    image: roomreserve/gateway:v4
+    ports:
+      - "80:80"
+    networks:
+
+      - gateway_net
+    depends_on:
+      - room-service
+      - user-service
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: on-failure
+
+  user-service:
+    build: ./user-service
+    image: roomreserve/user-service:v7
+    volumes:
+      - ./user-service/app:/app/app
+    environment:
+      DB_HOST: rooms-db
+      DB_USER: roomreserve
+      DB_PASSWORD: roomreserve
+      DB_NAME: roomreserve
+      DB_PORT: "3306"
+      KEYCLOAK_URL: http://keycloak:8080
+      KEYCLOAK_REALM: roomreserve
+      KEYCLOAK_CLIENT_ID: roomreserve-backend
+      KEYCLOAK_CLIENT_SECRET: secret123
+      ROOT_PATH: /api/profiles
+    depends_on:
+      - rooms-db
+    networks:
+      - gateway_net
+      - db_net
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: on-failure
+
+  auth-service:
+    build: ./auth-service
+    image: roomreserve/auth-service:v4
+    environment:
+      - KEYCLOAK_URL=http://keycloak:8080
+      - KEYCLOAK_REALM=roomreserve
+      - KEYCLOAK_CLIENT_ID=roomreserve-backend
+      - KEYCLOAK_CLIENT_SECRET=secret123
+      - ROOT_PATH=/api/auth
+    depends_on:
+      - keycloak
+    ports:
+      - "8000:8000"
+    networks:
+      - gateway_net
+      - app_net
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: on-failure
+
+  adminer:
+    image: adminer
+    ports:
+      - "8080:8080"
+    networks:
+      - db_net
+    depends_on:
+      - rooms-db
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: on-failure
+
+  portainer:
+    image: portainer/portainer-ce:latest
+    ports:
+      - "9000:9000"
+      - "9443:9443"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - portainer-data:/data
+    networks:
+      - gateway_net
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: on-failure
+
+  prometheus:
+    image: prom/prometheus
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus-data:/prometheus
+    ports:
+      - "9090:9090"
+    networks:
+      - gateway_net
+      - app_net
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: on-failure
+
+  grafana:
+    image: grafana/grafana
+    ports:
+      - "3000:3000"
+    networks:
+      - gateway_net
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning
+      - ./grafana/dashboards:/etc/grafana/dashboards
+    depends_on:
+      - prometheus
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: on-failure
+
+networks:
+  gateway_net:
+    driver: overlay
+  db_net:
+    driver: overlay
+  app_net:
+    driver: overlay
+
+volumes:
+  rooms-db-data:
+  keycloak-data:
+  grafana-data:
+  prometheus-data:
+  portainer-data:

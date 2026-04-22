@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+SQLAlchemy
+pydantic
+python-dotenv
+pymysql
+cryptography
+requests
+PyJWT==2.9.0
+prometheus-fastapi-instrumentator
