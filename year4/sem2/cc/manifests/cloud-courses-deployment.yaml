@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cloud-courses
+  labels:
+    app: cloud-courses
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cloud-courses
+  template:
+    metadata:
+      labels:
+        app: cloud-courses
+    spec:
+      containers:
+      - name: cloud-courses
+        image: cloud-courses:latest
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 3000
+        env:
+        - name: URL
+          value: "http://localhost"
+        - name: BASE_URL
+          value: "/"
